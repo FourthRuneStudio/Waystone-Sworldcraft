@@ -1,3 +1,3 @@
-VERSION 1.2.0 : compilation et tests Java NON EXECUTES.
+VERSION 1.2.1 : compilation et tests Java NON EXECUTES.
 Gradle ne peut pas être téléchargé (Network is unreachable). JDK disponible : 21 ; requis : 25.
 Voir README_FR.md. Ne pas réutiliser les résultats de tests 1.1.0 comme validation de cette version.

@@ -1,7 +1,14 @@
-# Sworld Waystones 1.2.0 — Sources de la mise à jour
+# Sworld Waystones 1.2.1 — Sources de la mise à jour
 
 Cible conservée depuis le ZIP fourni : **Minecraft 26.3, NeoForge 26.3.0.102, JDK 25**.
 Ce projet n'est pas un portage vers Minecraft 1.21.1.
+
+## Correctifs 1.2.1
+
+- Recette Croissant : `minecraft:iron_chain` remplace l’ancien identifiant `minecraft:chain`, absent en 26.3.
+- Les trois nouvelles textures sont réencodées en vrais PNG (signature vérifiée) : elles étaient des JPEG renommés avec l’extension PNG.
+- Ces erreurs ont été identifiées dans le journal client fourni ; la recette invalide provoquait l’échec du chargement des registres à l’ouverture du menu Solo.
+- Les contrôles statiques incluent maintenant la signature et le décodage PNG. La validation en jeu reste à effectuer.
 
 ## Correctif du nom invisible
 
@@ -50,7 +57,7 @@ java -version
 .\gradlew.bat build
 ```
 
-Le résultat attendu est `build/libs/sworldwaystones-1.2.0.jar`.
+Le résultat attendu est `build/libs/sworldwaystones-1.2.1.jar`.
 Pour lancer un client de développement : `.\gradlew.bat runClient`.
 Installer uniquement le nouveau JAR sur le client et le serveur, en retirant l'ancien.
 
@@ -59,7 +66,7 @@ Installer uniquement le nouveau JAR sur le client et le serveur, en retirant l'a
 **Aucun JAR compilé n'est fourni.** La tentative Gradle a échoué avant compilation :
 le téléchargement de Gradle est bloqué dans l'environnement de préparation. Celui-ci n'a que Java 21.
 Les tests Java et le lancement Minecraft n'ont donc pas été exécutés pour cette version.
-Les résultats de tests annoncés pour 1.1.0 ne valident pas 1.2.0.
+Les résultats de tests annoncés pour 1.1.0 ne valident pas 1.2.1.
 
 Contrôles locaux : fichiers JSON, références des ressources, géométrie OBJ, UV, textures,
 budgets de triangles, recettes vanilla et code de réseau commun. Aperçus Blender inspectés ;
