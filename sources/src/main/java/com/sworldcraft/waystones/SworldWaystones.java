@@ -22,6 +22,23 @@ public final class SworldWaystones {
         properties -> properties.mapColor(MapColor.COLOR_PURPLE).strength(3.5F, 1200F).noOcclusion()
             .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE).lightLevel(state -> 10));
     public static final DeferredItem<BlockItem> WAYSTONE_ITEM = ITEMS.registerSimpleBlockItem("waystone", WAYSTONE);
+    public static final DeferredBlock<WaystoneBlock> ROOTS = variant("waystone_roots");
+    public static final DeferredBlock<WaystoneBlock> RAVEN = variant("waystone_raven");
+    public static final DeferredBlock<WaystoneBlock> CRESCENT = variant("waystone_crescent");
+    public static final DeferredItem<BlockItem> ROOTS_ITEM = ITEMS.registerSimpleBlockItem("waystone_roots", ROOTS);
+    public static final DeferredItem<BlockItem> RAVEN_ITEM = ITEMS.registerSimpleBlockItem("waystone_raven", RAVEN);
+    public static final DeferredItem<BlockItem> CRESCENT_ITEM = ITEMS.registerSimpleBlockItem("waystone_crescent", CRESCENT);
+
+    private static DeferredBlock<WaystoneBlock> variant(String name) {
+        return BLOCKS.registerBlock(name, WaystoneBlock::new,
+            properties -> properties.mapColor(MapColor.COLOR_PURPLE).strength(3.5F, 1200F).noOcclusion()
+                .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE).lightLevel(state -> 10));
+    }
+
+    /** All registered designs share the same discovery store and teleportation network. */
+    static boolean isWaystone(net.minecraft.world.level.block.state.BlockState state) {
+        return state.getBlock() instanceof WaystoneBlock;
+    }
 
     public static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS = DeferredRegister.create(net.minecraft.core.registries.Registries.MENU, ID);
     public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.inventory.MenuType<?>, net.minecraft.world.inventory.MenuType<ArcaneMenu>> ARCANE_MENU =
@@ -36,6 +53,11 @@ public final class SworldWaystones {
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> WaystoneStore.release(event.getServer()));
     }
     private void creative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(WAYSTONE_ITEM);
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(WAYSTONE_ITEM);
+            event.accept(ROOTS_ITEM);
+            event.accept(RAVEN_ITEM);
+            event.accept(CRESCENT_ITEM);
+        }
     }
 }

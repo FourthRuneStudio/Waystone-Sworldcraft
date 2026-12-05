@@ -1,3 +1,6 @@
 {
-  "block.sworldwaystones.waystone": "Waystone arcanique"
+  "block.sworldwaystones.waystone": "Waystone arcanique",
+  "block.sworldwaystones.waystone_roots": "Waystone des Racines anciennes",
+  "block.sworldwaystones.waystone_raven": "Waystone du Corbeau",
+  "block.sworldwaystones.waystone_crescent": "Waystone du Croissant des Échos"
 }

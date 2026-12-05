@@ -24,7 +24,7 @@ public final class ArcaneScreen extends AbstractContainerScreen<ArcaneMenu> {
         addRenderableWidget(new ArcaneButton(leftPos+286,topPos+10,22,18,"X",b->onClose()));
         if(data().naming()) { initName();return; }
         field=new EditBox(font,leftPos+17,topPos+49,241,12,Component.literal("Rechercher une destination"));
-        field.setBordered(false);field.setTextColor(0xD4E1E4);field.setMaxLength(64);field.setHint(Component.literal("Rechercher une destination..."));
+        field.setBordered(false);field.setTextColor(0xFFD4E1E4);field.setTextColorUneditable(0xFF8C9AA6);field.setMaxLength(64);field.setHint(Component.literal("Rechercher une destination..."));
         field.setValue(data().query());addRenderableWidget(field);
         addRenderableWidget(new ArcaneButton(leftPos+268,topPos+44,40,20,"OK",b->search(0)));
         for(int i=0;i<data().destinations().size();i++) {
@@ -44,7 +44,7 @@ public final class ArcaneScreen extends AbstractContainerScreen<ArcaneMenu> {
     }
     private void initName() {
         field=new EditBox(font,leftPos+24,topPos+102,272,14,Component.literal("Nom de la Waystone"));
-        field.setBordered(false);field.setTextColor(0xD4E1E4);field.setMaxLength(32);field.setValue(data().sourceName());
+        field.setBordered(false);field.setTextColor(0xFFD4E1E4);field.setTextColorUneditable(0xFF8C9AA6);field.setMaxLength(32);field.setValue(data().sourceName());
         addRenderableWidget(field);
         confirm=addRenderableWidget(new ArcaneButton(leftPos+24,topPos+148,170,24,"Graver le nom",b->saveName()));
         confirm.active=!field.getValue().isBlank();field.setResponder(s->confirm.active=!s.isBlank());

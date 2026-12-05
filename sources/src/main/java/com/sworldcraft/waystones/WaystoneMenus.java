@@ -22,7 +22,7 @@ public final class WaystoneMenus {
     static boolean valid(ServerPlayer p,WaystoneStore.Stone s) {
         return p.isAlive() && !p.isSpectator() && store(p).byId(s.id)==s
             && p.level().dimension().equals(s.dimensionKey()) && p.distanceToSqr(Vec3.atCenterOf(s.pos()))<=64
-            && p.level().getBlockState(s.pos()).is(SworldWaystones.WAYSTONE.get());
+            && SworldWaystones.isWaystone(p.level().getBlockState(s.pos()));
     }
     public static void open(ServerPlayer p,WaystoneStore.Stone source,int page) {
         openPage(p,source,"",page,false);
@@ -35,7 +35,7 @@ public final class WaystoneMenus {
         var registry=store(p);
         for(var stone: List.copyOf(registry.known(p.getUUID()))) {
             var level=p.level().getServer().getLevel(stone.dimensionKey());
-            if(level!=null && level.hasChunkAt(stone.pos()) && !level.getBlockState(stone.pos()).is(SworldWaystones.WAYSTONE.get())) registry.remove(stone.id);
+            if(level!=null && level.hasChunkAt(stone.pos()) && !SworldWaystones.isWaystone(level.getBlockState(stone.pos()))) registry.remove(stone.id);
         }
         var known=registry.known(p.getUUID()).stream().filter(s->!s.id.equals(source.id)).toList();
         var snapshot=ArcaneMenu.snapshot(source,p.getUUID(),known,query,page,naming);
@@ -61,7 +61,7 @@ public final class WaystoneMenus {
         if(level==null) { message(p,"Cette dimension est indisponible.");return; }
         level.getChunk(dest.pos());
         var state=level.getBlockState(dest.pos());
-        if(!state.is(SworldWaystones.WAYSTONE.get()) || state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)!=DoubleBlockHalf.LOWER) {
+        if(!SworldWaystones.isWaystone(state) || state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)!=DoubleBlockHalf.LOWER) {
             registry.remove(id); message(p,"Cette Waystone a été détruite.");open(p,source,0);return;
         }
         Vec3 arrival=findArrival(level,p,dest.pos());

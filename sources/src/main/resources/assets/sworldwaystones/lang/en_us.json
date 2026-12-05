@@ -1,3 +1,6 @@
 {
-  "block.sworldwaystones.waystone": "Arcane Waystone"
+  "block.sworldwaystones.waystone": "Arcane Waystone",
+  "block.sworldwaystones.waystone_roots": "Ancient Roots Waystone",
+  "block.sworldwaystones.waystone_raven": "Raven Waystone",
+  "block.sworldwaystones.waystone_crescent": "Echoing Crescent Waystone"
 }
